@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ApiPublicLatestRouteImport } from './routes/api/public/latest'
+import { Route as ApiPublicMacDownloadRouteImport } from './routes/api/public/mac-download'
 import { Route as ApiPublicEclipseSplatRouteImport } from './routes/api/public/eclipse/$'
 
 const IndexRoute = IndexRouteImport.update({
@@ -35,6 +36,11 @@ const ApiPublicLatestRoute = ApiPublicLatestRouteImport.update({
   path: '/api/public/latest',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicMacDownloadRoute = ApiPublicMacDownloadRouteImport.update({
+  id: '/api/public/mac-download',
+  path: '/api/public/mac-download',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicEclipseSplatRoute = ApiPublicEclipseSplatRouteImport.update({
   id: '/api/public/eclipse/$',
   path: '/api/public/eclipse/$',
@@ -46,6 +52,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRoute
   '/privacy': typeof PrivacyRoute
   '/api/public/latest': typeof ApiPublicLatestRoute
+  '/api/public/mac-download': typeof ApiPublicMacDownloadRoute
   '/api/public/eclipse/$': typeof ApiPublicEclipseSplatRoute
 }
 export interface FileRoutesByTo {
@@ -53,6 +60,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminRoute
   '/privacy': typeof PrivacyRoute
   '/api/public/latest': typeof ApiPublicLatestRoute
+  '/api/public/mac-download': typeof ApiPublicMacDownloadRoute
   '/api/public/eclipse/$': typeof ApiPublicEclipseSplatRoute
 }
 export interface FileRoutesById {
@@ -61,21 +69,33 @@ export interface FileRoutesById {
   '/admin': typeof AdminRoute
   '/privacy': typeof PrivacyRoute
   '/api/public/latest': typeof ApiPublicLatestRoute
+  '/api/public/mac-download': typeof ApiPublicMacDownloadRoute
   '/api/public/eclipse/$': typeof ApiPublicEclipseSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/admin' | '/privacy' | '/api/public/latest' | '/api/public/eclipse/$'
+    | '/'
+    | '/admin'
+    | '/privacy'
+    | '/api/public/latest'
+    | '/api/public/mac-download'
+    | '/api/public/eclipse/$'
   fileRoutesByTo: FileRoutesByTo
   to:
-    '/' | '/admin' | '/privacy' | '/api/public/latest' | '/api/public/eclipse/$'
+    | '/'
+    | '/admin'
+    | '/privacy'
+    | '/api/public/latest'
+    | '/api/public/mac-download'
+    | '/api/public/eclipse/$'
   id:
     | '__root__'
     | '/'
     | '/admin'
     | '/privacy'
     | '/api/public/latest'
+    | '/api/public/mac-download'
     | '/api/public/eclipse/$'
   fileRoutesById: FileRoutesById
 }
@@ -84,6 +104,7 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRoute
   PrivacyRoute: typeof PrivacyRoute
   ApiPublicLatestRoute: typeof ApiPublicLatestRoute
+  ApiPublicMacDownloadRoute: typeof ApiPublicMacDownloadRoute
   ApiPublicEclipseSplatRoute: typeof ApiPublicEclipseSplatRoute
 }
 
@@ -117,6 +138,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicLatestRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/mac-download': {
+      id: '/api/public/mac-download'
+      path: '/api/public/mac-download'
+      fullPath: '/api/public/mac-download'
+      preLoaderRoute: typeof ApiPublicMacDownloadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/eclipse/$': {
       id: '/api/public/eclipse/$'
       path: '/api/public/eclipse/$'
@@ -132,6 +160,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRoute,
   PrivacyRoute: PrivacyRoute,
   ApiPublicLatestRoute: ApiPublicLatestRoute,
+  ApiPublicMacDownloadRoute: ApiPublicMacDownloadRoute,
   ApiPublicEclipseSplatRoute: ApiPublicEclipseSplatRoute,
 }
 export const routeTree = rootRouteImport

@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Update metadata returns a release-pinned download redirect through the public latest endpoint; count download requests, not update checks, using an atomic SQL increment so existing launchers need no changes and concurrent requests do not lose counts.
+- Keep `/api/public/mac-download` as the stable Mac ARM64 download route; update its asset import for new releases and use an uncached temporary redirect so existing links receive the new file.
