@@ -18,6 +18,7 @@ export type Database = {
         Row: {
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           user_id: string
         }
@@ -32,6 +33,7 @@ export type Database = {
           ip: string | null
           server_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           ip?: string | null
@@ -52,6 +54,7 @@ export type Database = {
           requested_by: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           a: string
           b: string
@@ -77,6 +80,7 @@ export type Database = {
           sender: string
           text: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: number
@@ -103,6 +107,7 @@ export type Database = {
           players: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           count: number
           move: string
@@ -127,6 +132,7 @@ export type Database = {
           total_samples: number
           version: number
         }
+        ComputedFields: never
         Insert: {
           contributors?: number
           generated_at?: string | null
@@ -152,6 +158,7 @@ export type Database = {
           share_server: boolean
           uuid: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           last_seen?: string
@@ -178,6 +185,7 @@ export type Database = {
           updated_at: string
           uuid: string
         }
+        ComputedFields: never
         Insert: {
           mc_version?: string | null
           server_address?: string | null
@@ -211,6 +219,7 @@ export type Database = {
           size: number | null
           version: string
         }
+        ComputedFields: never
         Insert: {
           channel?: string
           created_at?: string
@@ -251,21 +260,22 @@ export type Database = {
           install_id: string
           mc_version: string | null
           received_at: string
-          samples: Json
+          samples: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           id?: number
           install_id: string
           mc_version?: string | null
           received_at?: string
-          samples: Json
+          samples: NonNullable<Json>
         }
         Update: {
           id?: number
           install_id?: string
           mc_version?: string | null
           received_at?: string
-          samples?: Json
+          samples?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -274,10 +284,13 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      claim_admin: { Args: never; Returns: undefined }
-      has_admin: { Args: never; Returns: boolean }
+      claim_admin: { Args: Record<PropertyKey, never>; Returns: undefined }
+      has_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_admin: { Args: { _user_id: string }; Returns: boolean }
-      rebuild_movement_model: { Args: never; Returns: undefined }
+      rebuild_movement_model: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       record_release_download: {
         Args: { release_id: string }
         Returns: undefined
